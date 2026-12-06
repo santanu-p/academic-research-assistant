@@ -40,6 +40,8 @@ node .\cli\ara.mjs export --host generic --target "D:\ara-generic"
 
 Keep the entire exported bundle together: nested methods use relative paths to shared resources. The server exposes read-only search, routing, resource access, environment status, and package verification. Its configuration does not install a host or connect external services. See [setup](docs/SETUP.md) for profile-specific commands, paths, and verification steps.
 
+In Claude Web, add the GitHub marketplace from [Claude's Plugins page](https://claude.ai/plugins) using `santanu-p/academic-research-assistant`. See the [Claude Web setup steps](docs/SETUP.md#claude-web).
+
 The GitHub release includes a tested npm-format tarball. In PowerShell, install and run the packaged CLI without an npm registry login:
 
 ```powershell

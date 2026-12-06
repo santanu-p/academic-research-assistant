@@ -72,7 +72,9 @@ test('Codex marketplace and Claude root formats are actually exported',async()=>
  const rootMarketplace=JSON.parse(await fs.readFile(path.join(ROOT,'.claude-plugin/marketplace.json'),'utf8'));
  assert.equal(rootMarketplace.name,'academic-research-assistant');
  assert.equal(rootMarketplace.plugins[0].name,'academic-research-assistant-full');
- assert.equal(rootMarketplace.plugins[0].source,'.');
+ assert.deepEqual(rootMarketplace.plugins[0].source,{
+  source:'github',repo:'santanu-p/academic-research-assistant'
+ });
  const marketplace=JSON.parse(await fs.readFile(path.join(dest,'.claude-plugin/marketplace.json'),'utf8'));
  assert.equal(marketplace.name,'academic-research-assistant-full-local');
  assert.equal(marketplace.plugins[0].name,'academic-research-assistant-full');
