@@ -16,9 +16,9 @@ Alternatively, export `--host codex-skill` to a new directory named `academic-re
 
 ## Claude Web
 
-Open [Claude's Plugins page](https://claude.ai/plugins), choose **Add → Add marketplace → Add from a repository**, and enter `santanu-p/academic-research-assistant`. Click **Sync**, then add **Academic Research Assistant** (`academic-research-assistant-full`) from the marketplace.
+Open [Claude's Plugins page](https://claude.ai/plugins), choose **Add → Add marketplace → Add from a repository**, and enter `santanu-p/academic-research-assistant`. Click **Sync**, then add **Academic Research Assistant** (`academic-research-assistant-full`) from the marketplace. The marketplace entry points to `plugins/academic-research-assistant-full`, a compact package with all 118 skills and their supporting resources that meets Claude's directory limits; it does not include the local MCP server, original ZIP archives, or binary PDFs.
 
-The plugin provides research skills in Claude chat. The local MCP server runs in Claude Code and local Cowork sessions. See [Anthropic's plugin support by app](https://claude.com/docs/plugins/platform-support).
+The marketplace package provides research skills in Claude chat. To use the local MCP server with Claude Code, export the complete local plugin using the commands below; local Cowork MCP setup is separate. See [Anthropic's plugin support by app](https://claude.com/docs/plugins/platform-support).
 
 ## Claude Code
 
@@ -30,7 +30,7 @@ claude plugin install academic-research-assistant-full@academic-research-assista
 claude --plugin-dir "D:\ara-claude"
 ```
 
-The wrapper contains one outer skill with the complete nested methods and resources, configures its local MCP server, and includes a marketplace manifest for persistent local installation. `--plugin-dir` loads the plugin for one session. To install directly from GitHub, run `claude plugin marketplace add https://github.com/santanu-p/academic-research-assistant.git` and then `claude plugin install academic-research-assistant-full@academic-research-assistant --scope user`. See Anthropic's [plugin installation](https://code.claude.com/docs/en/plugins/install) and [marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference).
+The exported wrapper contains one outer skill with the complete nested resources and configures its local MCP server. `--plugin-dir` loads the full bundle for one session. Installing from the GitHub marketplace instead gives the compact skills-only package described above. See Anthropic's [plugin installation](https://code.claude.com/docs/en/plugins/install) and [marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference).
 
 For instruction-only use, export `--host claude-skill` to a new folder named `academic-research-assistant-full` under project `.claude/skills/` or user `~/.claude/skills/`. See [Claude skills](https://code.claude.com/docs/en/skills).
 

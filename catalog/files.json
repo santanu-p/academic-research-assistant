@@ -1,8 +1,8 @@
 [
   {
     "path": ".claude-plugin/marketplace.json",
-    "bytes": 605,
-    "sha256": "e42adabd6be4b3fafd6706d3f06b17d6a58114fee59ad92f786187c19d221e70"
+    "bytes": 671,
+    "sha256": "b005c8b86fe31458ee97c953886450ad64687acd25d084e699b42cabe1d634a2"
   },
   {
     "path": ".claude-plugin/plugin.json",
@@ -31,8 +31,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 8850,
-    "sha256": "c8601c0f523249b0ea6e946337e280915025297c18cf66e2b2309bba87dd5499"
+    "bytes": 9138,
+    "sha256": "01fa02d6b3b25acbeac3bfc3afa2f3a991814ec87904bb7cf8e20a36e8db4886"
   },
   {
     "path": "SKILL.md",
@@ -1085,6 +1085,11 @@
     "sha256": "3f627370c640d7b3a075c859c78d57880a87688706eb9e95671afc20a87fdae2"
   },
   {
+    "path": "dev/build_claude_plugin.py",
+    "bytes": 7715,
+    "sha256": "1f3a9ec601f3f49d644367a8b1c9e15fd6fdf40cff0ecdc37b777e4fa22a6c54"
+  },
+  {
     "path": "dev/build_tools/adapt_arms.py",
     "bytes": 10410,
     "sha256": "83a327fbbd18179e67dbc383aae4841f04f3d3fd79403f067e7edbb980f44c7d"
@@ -1546,8 +1551,8 @@
   },
   {
     "path": "docs/SETUP.md",
-    "bytes": 5972,
-    "sha256": "12e0700d0fd339e474a34bac114bb8c9f3b8ce1910acb8b2e20f36574800fbe6"
+    "bytes": 6120,
+    "sha256": "ba209d892f78f0bee3f6783a0b066797a8dce372f9f31bf725364c3c4d1e9ebd"
   },
   {
     "path": "docs/WORKFLOW-RUNNER.md",
@@ -1616,8 +1621,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1698,
-    "sha256": "da4efdb7fa8120462ab488e25c4bf7fd94ef80f78ea07cf10ea851ef299e999f"
+    "bytes": 1759,
+    "sha256": "cce83bf09ea80dbe53d2c2c5c0df1b205ffb98abb3dd7c88224458a0093dd8be"
   },
   {
     "path": "plugin.json",

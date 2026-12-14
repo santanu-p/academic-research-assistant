@@ -41,6 +41,10 @@ jobs:
       # Optional scientific runtimes and authenticated hosts are not exercised.
       - name: Build runtime index
         run: npm run build
+      - name: Build Claude marketplace package
+        run: npm run build:claude
+      - name: Check committed Claude package is current
+        run: git diff --exit-code -- plugins/academic-research-assistant-full
       - name: Check runtime index is tracked
         run: git ls-files --error-unmatch -- catalog/files.json
       - name: Check committed runtime index is current
