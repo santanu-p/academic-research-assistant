@@ -1,0 +1,5 @@
+This collection contains material under separate licenses and terms. The MIT license in licenses/integration-runtime-MIT.txt applies only to the reused integration runtime and original project contributions not identified as third-party material.
+
+The project maintainer reports that additional permission to distribute the bundled third-party collection has been obtained. This statement does not relicense third-party content as MIT or remove its original copyright, attribution, license, or use notices. The package remains mixed-license; consult THIRD_PARTY_NOTICES.md, docs/RELEASE-LICENSES.md, and the preserved source materials for component-specific terms.
+
+See THIRD_PARTY_NOTICES.md, docs/RELEASE-LICENSES.md, and resources/.

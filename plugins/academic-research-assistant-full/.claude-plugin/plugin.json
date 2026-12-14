@@ -1,0 +1,17 @@
+{
+  "name": "academic-research-assistant-full",
+  "version": "4.0.0",
+  "description": "Evidence-grounded academic research, scientific writing and reproducible artifact workflows.",
+  "author": {
+    "name": "Academic Research Assistant contributors"
+  },
+  "homepage": "https://github.com/santanu-p/academic-research-assistant",
+  "repository": "https://github.com/santanu-p/academic-research-assistant",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "academic",
+    "research",
+    "writing",
+    "science"
+  ]
+}

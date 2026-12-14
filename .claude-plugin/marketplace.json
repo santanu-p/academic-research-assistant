@@ -10,9 +10,10 @@
       "name": "academic-research-assistant-full",
       "source": {
         "source": "github",
-        "repo": "santanu-p/academic-research-assistant"
+        "repo": "santanu-p/academic-research-assistant",
+        "path": "plugins/academic-research-assistant-full"
       },
-      "description": "A complete local collection of academic research methods and tools.",
+      "description": "118 academic research skills with supporting documentation and resources.",
       "category": "Research",
       "tags": ["academic", "research", "writing", "science"]
     }

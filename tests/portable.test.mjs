@@ -73,7 +73,8 @@ test('Codex marketplace and Claude root formats are actually exported',async()=>
  assert.equal(rootMarketplace.name,'academic-research-assistant');
  assert.equal(rootMarketplace.plugins[0].name,'academic-research-assistant-full');
  assert.deepEqual(rootMarketplace.plugins[0].source,{
-  source:'github',repo:'santanu-p/academic-research-assistant'
+  source:'github',repo:'santanu-p/academic-research-assistant',
+  path:'plugins/academic-research-assistant-full'
  });
  const marketplace=JSON.parse(await fs.readFile(path.join(dest,'.claude-plugin/marketplace.json'),'utf8'));
  assert.equal(marketplace.name,'academic-research-assistant-full-local');
@@ -88,6 +89,43 @@ test('Codex marketplace and Claude root formats are actually exported',async()=>
  }else assert.match(await fs.readFile(path.join(dest,'SKILL.md'),'utf8'),/skills\/research-assistant\/SKILL.md/);
  }
  }finally{await fs.rm(base,{recursive:true,force:true});}
+});
+test('Claude marketplace package stays within directory limits and contains all skills',async()=>{
+ const plugin=path.join(ROOT,'plugins/academic-research-assistant-full');
+ const pending=[plugin],files=[];
+ while(pending.length){
+  const directory=pending.pop();
+  for(const entry of await fs.readdir(directory,{withFileTypes:true})){
+   const target=path.join(directory,entry.name);
+   if(entry.isDirectory())pending.push(target);
+   else files.push(target);
+  }
+ }
+ assert.ok(files.length<=512,`Claude plugin has ${files.length} files`);
+ for(const file of files){
+  const relative=path.relative(plugin,file);
+  assert.ok(!/\.(?:pdf|zip)$/i.test(file),`${relative} is not allowed in the Claude package`);
+  if(!/\.(?:gif|jpe?g|otf|png|svg|ttf|webp|woff2?)$/i.test(file)){
+   const {size}=await fs.stat(file);
+   assert.ok(size<256*1024,`${relative} exceeds Claude's non-media file limit`);
+  }
+ }
+ const skills=files.filter(file=>file.startsWith(`${plugin}${path.sep}skills${path.sep}`)
+  &&file.endsWith(`${path.sep}SKILL.md`));
+ assert.equal(skills.length,118);
+ for(const file of skills){
+  const content=await fs.readFile(file,'utf8');
+  const name=path.basename(path.dirname(file));
+  const frontmatter=content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  assert.ok(frontmatter,`${name} has no YAML frontmatter`);
+  assert.ok(frontmatter[1].split(/\r?\n/).some(line=>line===`name: ${name}`),`${name} frontmatter name differs`);
+  assert.match(frontmatter[1],/^description:\s*\S/m);
+ }
+ const pluginManifest=JSON.parse(await fs.readFile(path.join(plugin,'.claude-plugin','plugin.json'),'utf8'));
+ assert.equal(pluginManifest.name,'academic-research-assistant-full');
+ assert.equal(pluginManifest.version,'4.0.0');
+ assert.ok(files.includes(path.join(plugin,'README.md')));
+ assert.ok(files.includes(path.join(plugin,'LICENSE')));
 });
 test('stdio speaks MCP, rejects malformed initialize, and recovers after bad JSON',()=>{
  const messages=[
